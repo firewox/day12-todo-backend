@@ -12,6 +12,7 @@ import org.springframework.http.MediaType;
 import org.springframework.test.web.servlet.MockMvc;
 import org.springframework.test.web.servlet.request.MockHttpServletRequestBuilder;
 
+import static org.hamcrest.Matchers.not;
 import static org.springframework.test.web.servlet.request.MockMvcRequestBuilders.get;
 import static org.springframework.test.web.servlet.request.MockMvcRequestBuilders.post;
 import static org.springframework.test.web.servlet.result.MockMvcResultMatchers.jsonPath;
@@ -85,5 +86,15 @@ class TodoControllerTest {
                 .contentType(MediaType.APPLICATION_JSON)
                 .content(msg);
         mockMvc.perform(request).andExpect(status().isUnprocessableEntity());
+    }
+
+    @Test
+    void should_response_one_todo_when_index_with_specific_id() throws Exception {
+        //given
+        Todo todo = new Todo("client-sent", "Buy bread", false);
+        Gson gson = new Gson();
+        MockHttpServletRequestBuilder request = post("/todos").contentType(MediaType.APPLICATION_JSON).content(gson.toJson(todo).toString());
+        mockMvc.perform(request).andExpect(status().isCreated())
+                .andExpect(jsonPath("$.id").value(not("client-sent")));
     }
 }

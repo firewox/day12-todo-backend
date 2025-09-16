@@ -7,6 +7,7 @@ import org.springframework.stereotype.Service;
 
 import java.util.List;
 import java.util.Objects;
+import java.util.UUID;
 
 @Service
 public class TodoService {
@@ -26,6 +27,7 @@ public class TodoService {
         if (todo.getDone() == null) {
             todo.setDone(false);
         }
+        todo.setId(UUID.randomUUID().toString());
         return todoRepository.save(todo);
     }
 }
