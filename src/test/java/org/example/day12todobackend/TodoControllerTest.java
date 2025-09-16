@@ -1,5 +1,8 @@
 package org.example.day12todobackend;
 
+import org.example.day12todobackend.proj.Todo;
+import org.example.day12todobackend.repository.TodoRepository;
+import org.junit.jupiter.api.BeforeEach;
 import org.junit.jupiter.api.Test;
 import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.boot.test.autoconfigure.web.servlet.AutoConfigureMockMvc;
@@ -18,13 +21,29 @@ class TodoControllerTest {
 
     @Autowired
     private MockMvc mockMvc;
+    @Autowired
+    private TodoRepository todoRepository;
+
+    @BeforeEach
+    void setup() {
+        todoRepository.deleteAll();
+    }
 
     @Test
     void should_response_empty_list_when_index_with_no_todo() throws Exception {
-        //given
         MockHttpServletRequestBuilder request = get("/todos").contentType(MediaType.APPLICATION_JSON);
         mockMvc.perform(request).andExpect(status().isOk())
                 .andExpect(jsonPath("$.length()").value(0));
 
+    }
+
+    @Test
+    void should_response_one_todo_when_index_with_one_todo() throws Exception {
+        //given
+        Todo todo = new Todo(null, "But Milk", false);
+        todoRepository.save(todo);
+        MockHttpServletRequestBuilder request = get("/todos").contentType(MediaType.APPLICATION_JSON);
+        mockMvc.perform(request).andExpect(status().isOk())
+                .andExpect(jsonPath("$[0].id").exists()).andExpect(jsonPath("$[0].text").exists()).andExpect(jsonPath("$[0].done").exists());
     }
 }
