@@ -140,4 +140,15 @@ class TodoControllerTest {
         MockHttpServletRequestBuilder updateRequest = put("/todos/" + "123456").contentType(MediaType.APPLICATION_JSON).content(gson.toJson(todo).toString());
         mockMvc.perform(updateRequest).andExpect(status().isNotFound());
     }
+
+    @Test
+    void should_response_unprocessable_status_when_update_with_empty_data() throws Exception {
+        Todo todo = new Todo(null, "want snacks", false);
+        Gson gson = new Gson();
+        MockHttpServletRequestBuilder request = post("/todos").contentType(MediaType.APPLICATION_JSON).content(gson.toJson(todo).toString());
+        String content = mockMvc.perform(request).andExpect(status().isCreated()).andReturn().getResponse().getContentAsString();
+        Todo savedTodo = gson.fromJson(content, Todo.class);
+        MockHttpServletRequestBuilder updateRequest = put("/todos/" + savedTodo.getId()).contentType(MediaType.APPLICATION_JSON).content("{}");
+        mockMvc.perform(updateRequest).andExpect(status().isUnprocessableEntity());
+    }
 }

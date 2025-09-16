@@ -33,6 +33,9 @@ public class TodoService {
     }
 
     public Todo update(String id, Todo entity) {
+        if ((Objects.isNull(entity.getText()) || entity.getText().isEmpty()) && (Objects.isNull(entity.getDone()) || !entity.getDone())) {
+            throw new EmptyArgumentException("Incomplete Todo data!");
+        }
         Optional<Todo> todo = todoRepository.findById(id);
         if (todo.isPresent()) {
             Todo exitTodo = todo.get();
