@@ -1,10 +1,12 @@
 package org.example.day12todobackend.service;
 
 import org.example.day12todobackend.entity.Todo;
+import org.example.day12todobackend.exception.EmptyArgumentException;
 import org.example.day12todobackend.repository.TodoRepository;
 import org.springframework.stereotype.Service;
 
 import java.util.List;
+import java.util.Objects;
 
 @Service
 public class TodoService {
@@ -18,6 +20,9 @@ public class TodoService {
     }
 
     public Todo save(Todo todo) {
+        if ((Objects.isNull(todo.getText()) || todo.getText().isEmpty()) && (Objects.isNull(todo.getDone()) || !todo.getDone())) {
+            throw new EmptyArgumentException("Todo is empty!");
+        }
         if (todo.getDone() == null) {
             todo.setDone(false);
         }

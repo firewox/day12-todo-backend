@@ -61,4 +61,15 @@ class TodoControllerTest {
         mockMvc.perform(request).andExpect(status().isCreated())
                 .andExpect(jsonPath("$.id").exists()).andExpect(jsonPath("$.text").value(todo.getText())).andExpect(jsonPath("$.done").value(false));
     }
+
+    @Test
+    void should_response_status_422_when_post_empty_todo() throws Exception {
+        //given
+        Todo todo = new Todo(null, "", false);
+        Gson gson = new Gson();
+        MockHttpServletRequestBuilder request = post("/todos")
+                .contentType(MediaType.APPLICATION_JSON)
+                .content(gson.toJson(todo).toString());
+        mockMvc.perform(request).andExpect(status().isUnprocessableEntity());
+    }
 }
