@@ -113,4 +113,22 @@ class TodoControllerTest {
                 .andExpect(jsonPath("$.text").value(updatedTodo.getText()))
                 .andExpect(jsonPath("$.done").value(updatedTodo.getDone()));
     }
+
+    @Test
+    void should_response_updated_todo_when_update_with_duplicate_id() throws Exception {
+        //given
+        Todo todo = new Todo(null, "want snacks", false);
+        Gson gson = new Gson();
+        MockHttpServletRequestBuilder request = post("/todos").contentType(MediaType.APPLICATION_JSON).content(gson.toJson(todo).toString());
+        String content = mockMvc.perform(request).andExpect(status().isCreated()).andReturn().getResponse().getContentAsString();
+        Todo savedTodo = gson.fromJson(content, Todo.class);
+        String readID = savedTodo.getId();
+        savedTodo.setId("123456");
+        savedTodo.setDone(true);
+        MockHttpServletRequestBuilder updateRequest = put("/todos/" + readID).contentType(MediaType.APPLICATION_JSON).content(gson.toJson(savedTodo).toString());
+        mockMvc.perform(updateRequest).andExpect(status().isOk())
+                .andExpect(jsonPath("$.id").value(readID))
+                .andExpect(jsonPath("$.text").value(savedTodo.getText()))
+                .andExpect(jsonPath("$.done").value(savedTodo.getDone()));
+    }
 }
