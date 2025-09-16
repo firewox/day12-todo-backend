@@ -1,4 +1,4 @@
-package org.example.day12todobackend.proj;
+package org.example.day12todobackend.entity;
 
 import jakarta.persistence.*;
 import lombok.Getter;

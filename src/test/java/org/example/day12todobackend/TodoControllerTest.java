@@ -1,6 +1,6 @@
 package org.example.day12todobackend;
 
-import org.example.day12todobackend.proj.Todo;
+import org.example.day12todobackend.entity.Todo;
 import org.example.day12todobackend.repository.TodoRepository;
 import org.junit.jupiter.api.BeforeEach;
 import org.junit.jupiter.api.Test;

@@ -1,7 +1,7 @@
 package org.example.day12todobackend.controller;
 
-import org.example.day12todobackend.proj.Todo;
-import org.example.day12todobackend.repository.TodoRepository;
+import org.example.day12todobackend.entity.Todo;
+import org.example.day12todobackend.service.TodoService;
 import org.springframework.web.bind.annotation.GetMapping;
 import org.springframework.web.bind.annotation.RequestMapping;
 import org.springframework.web.bind.annotation.RestController;
@@ -12,14 +12,14 @@ import java.util.List;
 @RequestMapping("/todos")
 public class TodoController {
 
-    private final TodoRepository todoRepository;
-    public TodoController(TodoRepository todoRepository) {
-        this.todoRepository = todoRepository;
+    private final TodoService todoService;
+    public TodoController(TodoService todoService) {
+        this.todoService = todoService;
     }
 
     @GetMapping
     public List<Todo> index() {
-        return todoRepository.findAll();
+        return todoService.index();
     }
 
 }
