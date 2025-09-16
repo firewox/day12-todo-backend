@@ -72,4 +72,18 @@ class TodoControllerTest {
                 .content(gson.toJson(todo).toString());
         mockMvc.perform(request).andExpect(status().isUnprocessableEntity());
     }
+
+    @Test
+    void should_response_status_422_when_post_todo_without_text_fields() throws Exception {
+        //given
+        String msg = """
+                {
+                    "done": false
+                }
+                """;
+        MockHttpServletRequestBuilder request = post("/todos")
+                .contentType(MediaType.APPLICATION_JSON)
+                .content(msg);
+        mockMvc.perform(request).andExpect(status().isUnprocessableEntity());
+    }
 }
