@@ -13,8 +13,7 @@ import org.springframework.test.web.servlet.MockMvc;
 import org.springframework.test.web.servlet.request.MockHttpServletRequestBuilder;
 
 import static org.hamcrest.Matchers.not;
-import static org.springframework.test.web.servlet.request.MockMvcRequestBuilders.get;
-import static org.springframework.test.web.servlet.request.MockMvcRequestBuilders.post;
+import static org.springframework.test.web.servlet.request.MockMvcRequestBuilders.*;
 import static org.springframework.test.web.servlet.result.MockMvcResultMatchers.jsonPath;
 import static org.springframework.test.web.servlet.result.MockMvcResultMatchers.status;
 
@@ -96,5 +95,22 @@ class TodoControllerTest {
         MockHttpServletRequestBuilder request = post("/todos").contentType(MediaType.APPLICATION_JSON).content(gson.toJson(todo).toString());
         mockMvc.perform(request).andExpect(status().isCreated())
                 .andExpect(jsonPath("$.id").value(not("client-sent")));
+    }
+
+    @Test
+    void should_response_updated_todo_when_update_with_specific_id() throws Exception {
+        //given
+        Todo todo = new Todo(null, "want snacks", false);
+        Gson gson = new Gson();
+        MockHttpServletRequestBuilder request = post("/todos").contentType(MediaType.APPLICATION_JSON).content(gson.toJson(todo).toString());
+        String content = mockMvc.perform(request).andExpect(status().isCreated()).andReturn().getResponse().getContentAsString();
+        Todo updatedTodo = gson.fromJson(content, Todo.class);
+        updatedTodo.setDone(true);
+        updatedTodo.setText("Buy snacks");
+        MockHttpServletRequestBuilder updateRequest = put("/todos/" + updatedTodo.getId()).contentType(MediaType.APPLICATION_JSON).content(gson.toJson(updatedTodo).toString());
+        mockMvc.perform(updateRequest).andExpect(status().isOk())
+                .andExpect(jsonPath("$.id").value(updatedTodo.getId()))
+                .andExpect(jsonPath("$.text").value(updatedTodo.getText()))
+                .andExpect(jsonPath("$.done").value(updatedTodo.getDone()));
     }
 }

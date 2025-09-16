@@ -7,6 +7,7 @@ import org.springframework.stereotype.Service;
 
 import java.util.List;
 import java.util.Objects;
+import java.util.Optional;
 import java.util.UUID;
 
 @Service
@@ -29,5 +30,16 @@ public class TodoService {
         }
         todo.setId(UUID.randomUUID().toString());
         return todoRepository.save(todo);
+    }
+
+    public Todo update(String id, Todo entity) {
+        Optional<Todo> todo = todoRepository.findById(id);
+        if (todo.isPresent()) {
+            Todo exitTodo = todo.get();
+            exitTodo.setText(entity.getText());
+            exitTodo.setDone(entity.getDone());
+            return todoRepository.save(exitTodo);
+        }
+        throw new IllegalArgumentException("Todo id not found!");
     }
 }

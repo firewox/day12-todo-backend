@@ -30,4 +30,10 @@ public class TodoController {
     public TodoResponse save(@RequestBody @Validated TodoRequest todoRequest) {
         return TodoMapper.toResponse(todoService.save(TodoMapper.toEntity(todoRequest)));
     }
+
+    @PutMapping("/{id}")
+    @ResponseStatus(HttpStatus.OK)
+    public TodoResponse update(@PathVariable String id, @RequestBody @Validated TodoRequest todoRequest) {
+        return TodoMapper.toResponse(todoService.update(id, TodoMapper.toEntity(todoRequest)));
+    }
 }
