@@ -10,7 +10,13 @@ import org.springframework.web.bind.annotation.RestControllerAdvice;
 public class GlobalExceptionHandler {
     @ExceptionHandler(EmptyArgumentException.class)
     @ResponseStatus(HttpStatus.UNPROCESSABLE_ENTITY)
-    public ResponseException handleException(Exception e) {
+    public ResponseException handleEmptyArgumentException(Exception e) {
+        return new ResponseException(e.getMessage());
+    }
+
+    @ExceptionHandler(IllegalArgumentException.class)
+    @ResponseStatus(HttpStatus.NOT_FOUND)
+    public ResponseException handleNotFoundException(Exception e) {
         return new ResponseException(e.getMessage());
     }
 }

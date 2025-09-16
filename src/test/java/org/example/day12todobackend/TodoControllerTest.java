@@ -131,4 +131,13 @@ class TodoControllerTest {
                 .andExpect(jsonPath("$.text").value(savedTodo.getText()))
                 .andExpect(jsonPath("$.done").value(savedTodo.getDone()));
     }
+
+    @Test
+    void should_response_404_when_update_with_non_existent_id() throws Exception {
+        //given
+        Todo todo = new Todo(null, "want snacks", false);
+        Gson gson = new Gson();
+        MockHttpServletRequestBuilder updateRequest = put("/todos/" + "123456").contentType(MediaType.APPLICATION_JSON).content(gson.toJson(todo).toString());
+        mockMvc.perform(updateRequest).andExpect(status().isNotFound());
+    }
 }
