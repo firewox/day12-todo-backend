@@ -1,10 +1,13 @@
 package org.example.day12todobackend.controller;
 
+import org.example.day12todobackend.dto.TodoRequest;
+import org.example.day12todobackend.dto.TodoResponse;
+import org.example.day12todobackend.dto.mapper.TodoMapper;
 import org.example.day12todobackend.entity.Todo;
 import org.example.day12todobackend.service.TodoService;
-import org.springframework.web.bind.annotation.GetMapping;
-import org.springframework.web.bind.annotation.RequestMapping;
-import org.springframework.web.bind.annotation.RestController;
+import org.springframework.http.HttpStatus;
+import org.springframework.validation.annotation.Validated;
+import org.springframework.web.bind.annotation.*;
 
 import java.util.List;
 
@@ -22,4 +25,9 @@ public class TodoController {
         return todoService.index();
     }
 
+    @PostMapping
+    @ResponseStatus(HttpStatus.CREATED)
+    public TodoResponse save(@RequestBody @Validated TodoRequest todoRequest) {
+        return TodoMapper.toResponse(todoService.save(TodoMapper.toEntity(todoRequest)));
+    }
 }

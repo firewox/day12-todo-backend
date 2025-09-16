@@ -16,4 +16,11 @@ public class TodoService {
     public List<Todo> index() {
         return todoRepository.findAll();
     }
+
+    public Todo save(Todo todo) {
+        if (todo.getDone() == null) {
+            todo.setDone(false);
+        }
+        return todoRepository.save(todo);
+    }
 }
