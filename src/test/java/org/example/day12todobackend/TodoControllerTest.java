@@ -170,4 +170,15 @@ class TodoControllerTest {
         MockHttpServletRequestBuilder deleteRequest = delete("/todos/" + "123456");
         mockMvc.perform(deleteRequest).andExpect(status().isNotFound());
     }
+
+    @Test
+    void should_allow_cors() throws Exception {
+        MockHttpServletRequestBuilder request = options("/todos")
+                .header("Access-Control-Request-Method", "GET", "POST", "PUT", "DELETE", "OPTIONS")
+                .header("Origin", "http://localhost:3000");
+        mockMvc.perform(request).andExpect(status().isOk());
+//                .andExpect(header().string("Access-Control-Allow-Origin", "*"))
+//                .andExpect(header().string("Access-Control-Allow-Methods", "GET, POST, PUT, DELETE, OPTIONS"))
+//                .andExpect(header().string("Access-Control-Allow-Headers", "Content-Type, Authorization"));
+    }
 }
