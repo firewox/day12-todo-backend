@@ -163,4 +163,11 @@ class TodoControllerTest {
         MockHttpServletRequestBuilder deleteRequest = delete("/todos/" + savedTodo.getId());
         mockMvc.perform(deleteRequest).andExpect(status().isNoContent());
     }
+
+    @Test
+    void should_response_404_when_delete_with_non_existent_id() throws Exception {
+        //given
+        MockHttpServletRequestBuilder deleteRequest = delete("/todos/" + "123456");
+        mockMvc.perform(deleteRequest).andExpect(status().isNotFound());
+    }
 }

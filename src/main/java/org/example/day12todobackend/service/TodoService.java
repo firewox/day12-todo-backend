@@ -47,6 +47,11 @@ public class TodoService {
     }
 
     public void delete(String id) {
-        todoRepository.deleteById(id);
+        Optional<Todo> todo = todoRepository.findById(id);
+        if (todo.isPresent()) {
+            todoRepository.deleteById(id);
+        } else {
+            throw new IllegalArgumentException("Todo id not found!");
+        }
     }
 }
