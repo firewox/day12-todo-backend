@@ -45,4 +45,8 @@ public class TodoService {
         }
         throw new IllegalArgumentException("Todo id not found!");
     }
+
+    public void delete(String id) {
+        todoRepository.deleteById(id);
+    }
 }
